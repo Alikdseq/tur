@@ -1,0 +1,27 @@
+# Бот и веб-панель
+aiogram>=3.4.0
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# БД и кэш
+asyncpg>=0.29.0
+redis>=5.0.0
+
+# Миграции (Alembic + драйвер для PostgreSQL)
+alembic>=1.13.0
+psycopg2-binary>=2.9.9
+
+# Шаблоны и утилиты
+jinja2>=3.1.0
+python-multipart>=0.0.6
+bcrypt>=4.1.0
+itsdangerous>=2.2.0
+
+# Часовые пояса (для ZoneInfo на Windows)
+tzdata>=2024.1
+
+# Тесты (6.1)
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

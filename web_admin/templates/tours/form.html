@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="py-3">
+  <h1 class="h4 mb-3">{{ title }}</h1>
+  <form method="post" action="{% if tour %}/tours/{{ tour.id }}/edit{% else %}/tours/add{% endif %}" enctype="multipart/form-data">
+    <div class="mb-2">
+      <label class="form-label">Название тура *</label>
+      <input type="text" name="name" class="form-control" required value="{{ tour.name if tour else '' }}" />
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Описание</label>
+      <textarea name="description" class="form-control" rows="3">{{ tour.description if tour else '' }}</textarea>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Длительность</label>
+      <input type="text" name="duration" class="form-control" placeholder="например: 2 дня" value="{{ tour.duration if tour else '' }}" />
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Цена (₽)</label>
+      <input type="number" name="price" class="form-control" min="0" value="{{ tour.price if tour and tour.price is not none else '' }}" />
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Фото тура</label>
+      {% if tour and tour.photo_file_id and (tour.photo_file_id.startswith('/') or tour.photo_file_id.startswith('http')) %}
+      <div class="mb-2">
+        <img src="{{ tour.photo_file_id }}" alt="Текущее фото" class="img-thumbnail" style="max-height: 200px;" />
+        <p class="text-muted small mt-1">Текущее фото. Чтобы заменить — выберите новый файл ниже.</p>
+      </div>
+      {% elif tour and tour.photo_file_id %}
+      <p class="text-muted small">Фото задано (для замены выберите новый файл ниже).</p>
+      {% endif %}
+      <input type="file" name="photo" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp" />
+      <div class="form-text">Можно загрузить с телефона или компьютера (JPG, PNG, GIF, WebP).</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить тур</button>
+    <a href="/tours" class="btn btn-outline-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

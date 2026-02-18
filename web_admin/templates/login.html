@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Вход в панель{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h5 mb-3 text-center">Вход в панель управления</h1>
+        {% if error %}
+        <div class="alert alert-danger py-2">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+          <div class="mb-3">
+            <label for="code" class="form-label">Код доступа</label>
+            <input
+              type="password"
+              class="form-control"
+              id="code"
+              name="code"
+              placeholder="Введите код"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

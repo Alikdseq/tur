@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Туры{% endblock %}
+
+{% block content %}
+<div class="py-3">
+  <h1 class="h4 mb-3">Туры</h1>
+  <p><a href="/tours/add" class="btn btn-primary">Добавить новый тур</a></p>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Длительность</th>
+          <th>Цена</th>
+          <th>Статус</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tours %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.name }}</td>
+          <td>{{ t.duration or '—' }}</td>
+          <td>{% if t.price is not none %}{{ t.price }} ₽{% else %}—{% endif %}</td>
+          <td>
+            {% if t.is_active %}
+            <span class="badge bg-success">Активен</span>
+            {% else %}
+            <span class="badge bg-secondary">Неактивен</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="/tours/{{ t.id }}/edit" class="btn btn-sm btn-outline-primary">Изменить</a>
+            {% if t.is_active %}
+            <form action="/tours/{{ t.id }}/deactivate" method="post" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-warning">Деактивировать</button>
+            </form>
+            {% else %}
+            <form action="/tours/{{ t.id }}/activate" method="post" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-success">Активировать</button>
+            </form>
+            {% endif %}
+            <form action="/tours/{{ t.id }}/delete" method="post" class="d-inline" onsubmit="return confirm('Удалить тур «{{ t.name }}»? Будут удалены все даты и заявки по этому туру.');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted">Нет туров.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

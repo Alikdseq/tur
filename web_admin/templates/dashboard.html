@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Панель управления{% endblock %}
+
+{% block content %}
+<div class="py-3">
+  <h1 class="h4 mb-3">Панель управления</h1>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h6 class="card-subtitle mb-1 text-muted">Заявки сегодня</h6>
+          <p class="card-title mb-0 fs-4">{{ count_today }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h6 class="card-subtitle mb-1 text-muted">Заявки за неделю</h6>
+          <p class="card-title mb-0 fs-4">{{ count_week }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Ближайшие даты туров</div>
+    <div class="card-body p-0">
+      {% if nearest_dates %}
+      <ul class="list-group list-group-flush">
+        {% for d in nearest_dates %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ d.tour_name }} — {{ d.date_display }}</span>
+          <span class="badge bg-secondary">свободно: {{ d.total_slots - d.confirmed_slots }} мест</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted p-3 mb-0">Нет предстоящих дат.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/tours" class="btn btn-outline-primary">Туры</a>
+    <a href="/tours/add" class="btn btn-primary">Добавить тур</a>
+    <a href="/dates" class="btn btn-outline-primary">Даты туров</a>
+    <a href="/dates/add" class="btn btn-primary">Добавить дату</a>
+    <a href="/bookings" class="btn btn-outline-secondary">Заявки</a>
+    <a href="/clients" class="btn btn-outline-secondary">Клиенты</a>
+  </div>
+</div>
+{% endblock %}
+

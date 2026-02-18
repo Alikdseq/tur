@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Заявки{% endblock %}
+
+{% block content %}
+<div class="py-3">
+  <h1 class="h4 mb-3">Заявки</h1>
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+      <label class="form-label visually-hidden">Статус</label>
+      <select name="status" class="form-select form-select-sm">
+        <option value="">— Все —</option>
+        <option value="NEW" {% if filter_status == 'NEW' %}selected{% endif %}>NEW</option>
+        <option value="PENDING_PAYMENT" {% if filter_status == 'PENDING_PAYMENT' %}selected{% endif %}>PENDING_PAYMENT</option>
+        <option value="CONFIRMED" {% if filter_status == 'CONFIRMED' %}selected{% endif %}>CONFIRMED</option>
+        <option value="CANCELED" {% if filter_status == 'CANCELED' %}selected{% endif %}>CANCELED</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <label class="form-label">Период (дата тура)</label>
+      <input type="date" name="date_from" class="form-control form-control-sm" value="{{ filter_date_from }}" title="Дата тура от" />
+    </div>
+    <div class="col-auto">
+      <label class="form-label visually-hidden">Дата до</label>
+      <input type="date" name="date_to" class="form-control form-control-sm" value="{{ filter_date_to }}" title="Дата тура до" />
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-sm btn-primary">Фильтр</button>
+    </div>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Тур</th>
+          <th>Дата тура</th>
+          <th>Имя</th>
+          <th>Телефон</th>
+          <th>Человек</th>
+          <th>Статус</th>
+          <th>Создана</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.id }}</td>
+          <td>{{ b.tour_name }}</td>
+          <td>{% if b.date_start %}{{ b.date_start.strftime('%d.%m.%Y %H:%M') }}{% else %}—{% endif %}</td>
+          <td>{{ b.user_name }}</td>
+          <td>{{ b.phone }}</td>
+          <td>{{ b.people_count }}</td>
+          <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+          <td>{{ b.created_at.strftime('%d.%m.%Y %H:%M') if b.created_at else '—' }}</td>
+          <td>
+            <a href="/bookings/{{ b.id }}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+            <form action="/bookings/{{ b.id }}/delete" method="post" class="d-inline" onsubmit="return confirm('Удалить заявку #{{ b.id }}?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-muted">Нет заявок.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
